@@ -1,0 +1,1316 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MAMAN Anouardine — Étudiant en prépa scientifique &amp; Smart Energy</title>
+  <meta name="description" content="Site personnel de MAMAN Anouardine, étudiant en 2e année de classe préparatoire scientifique (CPGE) au Togo, futur ingénieur orienté Smart Energy, programmation et électronique.">
+  <meta name="author" content="MAMAN Anouardine">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "MAMAN Anouardine",
+    "jobTitle": "Étudiant en classe préparatoire scientifique (CPGE)",
+    "email": "mailto:mamananouardine637@gmail.com",
+    "sameAs": [
+      "https://www.linkedin.com/feed/"
+    ],
+    "address": { "@type": "PostalAddress", "addressCountry": "TG" },
+    "knowsAbout": ["Smart Energy", "Mathématiques", "Physique", "Python", "C/C++", "ESP32", "HTML/CSS/JavaScript", "SQL"]
+  }
+  </script>
+  <style>
+    :root {
+      --bg: #111318;
+      --nav-bg: rgba(17, 19, 24, 0.88);
+      --surface: rgba(25, 28, 36, 0.9);
+      --surface-2: rgba(36, 40, 52, 0.95);
+      --border: rgba(176, 184, 203, 0.18);
+      --text: #f8fafc;
+      --muted: #b0b8cb;
+      --accent: #e30613;
+      --accent-2: #ff3b47;
+      --glow: rgba(227, 6, 19, 0.22);
+      --shadow: 0 16px 38px rgba(0, 0, 0, 0.38);
+    }
+
+    [data-theme="light"] {
+      --bg: #f5f6f8;
+      --nav-bg: rgba(255, 255, 255, 0.9);
+      --surface: rgba(255, 255, 255, 0.95);
+      --surface-2: #e9ecf2;
+      --border: rgba(30, 36, 48, 0.12);
+      --text: #141820;
+      --muted: #4b5565;
+      --accent: #e30613;
+      --accent-2: #94292f;
+      --glow: rgba(227, 6, 19, 0.14);
+      --shadow: 0 12px 30px rgba(20, 24, 32, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+      min-height: 100vh;
+      overflow-x: hidden;
+      transition: background-color 0.35s ease, color 0.35s ease;
+    }
+
+    .scroll-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 3px;
+      width: 0%;
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+      z-index: 100;
+      transition: width 0.1s linear;
+    }
+
+    .bg-orbs {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(100px);
+      opacity: 0.22;
+      animation: drift 16s ease-in-out infinite alternate;
+    }
+
+    .orb-a {
+      width: 410px;
+      height: 410px;
+      background: #e30613;
+      top: -110px;
+      left: -90px;
+    }
+
+    .orb-b {
+      width: 350px;
+      height: 350px;
+      background: #94292f;
+      bottom: -100px;
+      right: -70px;
+      animation-delay: -6s;
+    }
+
+    @keyframes drift {
+      0% { transform: translate(0, 0) scale(1); }
+      50% { transform: translate(40px, 25px) scale(1.08); }
+      100% { transform: translate(-25px, 45px) scale(0.95); }
+    }
+
+    header.site-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: var(--nav-bg);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-wrap {
+      max-width: 1060px;
+      margin: 0 auto;
+      padding: 0.9rem 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .logo {
+      font-weight: 700;
+      font-size: 1.08rem;
+      color: var(--text);
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+    }
+
+    .logo-dot {
+      display: inline-block;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      animation: pulse 2.2s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(227, 6, 19, 0.5); }
+      50% { transform: scale(1.25); box-shadow: 0 0 0 7px rgba(227, 6, 19, 0); }
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 0.4rem;
+    }
+
+    nav a {
+      position: relative;
+      text-decoration: none;
+      color: var(--muted);
+      font-size: 0.95rem;
+      font-weight: 500;
+      padding: 0.45rem 0.9rem;
+      border-radius: 9px;
+      transition: color 0.25s ease, background-color 0.25s ease;
+    }
+
+    nav a:hover,
+    nav a.active {
+      color: var(--text);
+      background: rgba(227, 6, 19, 0.14);
+    }
+
+    nav a.active {
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .controls {
+      display: flex;
+      gap: 0.5rem;
+    }
+
+    .btn-icon {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 0.44rem 0.72rem;
+      border-radius: 9px;
+      cursor: pointer;
+      font-size: 0.95rem;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .btn-icon:hover {
+      border-color: var(--accent);
+      transform: translateY(-2px);
+    }
+
+    .burger {
+      display: none;
+    }
+
+    main {
+      max-width: 1060px;
+      margin: 0 auto;
+      padding: 2.3rem 1.25rem 4rem;
+    }
+
+    .view-section {
+      display: none;
+    }
+
+    .view-section.active {
+      display: block;
+      animation: pageEnter 0.48s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    @keyframes pageEnter {
+      from {
+        opacity: 0;
+        transform: translateY(16px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1), transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .hero {
+      background: var(--surface);
+      backdrop-filter: blur(14px);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 2.5rem;
+      box-shadow: var(--shadow);
+      margin-bottom: 2rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, transparent, var(--accent), var(--accent-2), transparent);
+      opacity: 0.9;
+    }
+
+    .kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: 0.65rem;
+    }
+
+    h1 {
+      font-size: clamp(2rem, 4.3vw, 2.85rem);
+      line-height: 1.18;
+      margin-bottom: 0.45rem;
+      color: var(--text);
+    }
+
+    .dynamic-subtitle {
+      font-size: 1.12rem;
+      font-weight: 600;
+      color: var(--accent);
+      min-height: 1.8rem;
+      margin-bottom: 1rem;
+    }
+
+    .caret {
+      display: inline-block;
+      width: 2px;
+      height: 1.1em;
+      background: var(--accent);
+      vertical-align: middle;
+      margin-left: 3px;
+      animation: blinkCaret 0.85s infinite;
+    }
+
+    @keyframes blinkCaret {
+      0%, 49% { opacity: 1; }
+      50%, 100% { opacity: 0; }
+    }
+
+    .lead {
+      color: var(--muted);
+      font-size: 1.04rem;
+      max-width: 72ch;
+      margin-bottom: 1.6rem;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.8rem;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      text-decoration: none;
+      padding: 0.72rem 1.3rem;
+      border-radius: 11px;
+      font-weight: 600;
+      font-size: 0.94rem;
+      transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease, background-color 0.22s ease;
+      cursor: pointer;
+      border: 1px solid transparent;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #ffffff;
+      box-shadow: 0 8px 20px rgba(227, 6, 19, 0.28);
+    }
+
+    .btn-primary:hover {
+      box-shadow: 0 12px 28px rgba(227, 6, 19, 0.42);
+    }
+
+    .btn-outline {
+      background: var(--surface-2);
+      border-color: var(--border);
+      color: var(--text);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--accent);
+    }
+
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 1rem;
+      margin-bottom: 2rem;
+    }
+
+    .stat-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.2rem 1.4rem;
+      text-align: center;
+      transition: transform 0.25s ease, border-color 0.25s ease;
+    }
+
+    .stat-box:hover {
+      transform: translateY(-3px);
+      border-color: var(--accent);
+    }
+
+    .stat-num {
+      font-size: 1.65rem;
+      font-weight: 800;
+      color: var(--accent);
+      display: block;
+    }
+
+    .stat-label {
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.4rem;
+      margin-bottom: 2rem;
+    }
+
+    .card {
+      background: var(--surface);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 1.75rem;
+      box-shadow: var(--shadow);
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.28s ease, box-shadow 0.28s ease;
+      transform-style: preserve-3d;
+    }
+
+    .card:hover {
+      border-color: rgba(227, 6, 19, 0.5);
+      box-shadow: 0 18px 40px var(--glow);
+    }
+
+    .card h2, .card h3 {
+      margin-bottom: 0.75rem;
+    }
+
+    .card p {
+      color: var(--muted);
+      margin-bottom: 0.85rem;
+    }
+
+    .card p:last-child {
+      margin-bottom: 0;
+    }
+
+    .timeline {
+      border-left: 2px solid var(--border);
+      padding-left: 1.6rem;
+      margin: 1.5rem 0 2.5rem 0.5rem;
+      display: grid;
+      gap: 1.8rem;
+    }
+
+    .timeline-item {
+      position: relative;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 15px;
+      padding: 1.65rem;
+      transition: transform 0.25s ease, border-color 0.25s ease;
+    }
+
+    .timeline-item:hover {
+      transform: translateX(5px);
+      border-color: var(--accent);
+    }
+
+    .timeline-item::before {
+      content: "";
+      position: absolute;
+      left: -2.06rem;
+      top: 1.75rem;
+      width: 13px;
+      height: 13px;
+      border-radius: 50%;
+      background: var(--accent);
+      border: 3px solid var(--bg);
+      box-shadow: 0 0 0 3px rgba(227, 6, 19, 0.25);
+    }
+
+    .date-tag {
+      display: inline-block;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--accent);
+      background: rgba(227, 6, 19, 0.12);
+      border: 1px solid rgba(227, 6, 19, 0.28);
+      padding: 0.24rem 0.7rem;
+      border-radius: 7px;
+      margin-bottom: 0.65rem;
+    }
+
+    ul.detail-list {
+      list-style: none;
+      color: var(--muted);
+      display: grid;
+      gap: 0.6rem;
+      margin-top: 0.65rem;
+    }
+
+    ul.detail-list li {
+      position: relative;
+      padding-left: 1.15rem;
+    }
+
+    ul.detail-list li::before {
+      content: "›";
+      position: absolute;
+      left: 0;
+      color: var(--accent);
+      font-weight: 700;
+      transition: transform 0.2s ease;
+    }
+
+    ul.detail-list li:hover::before {
+      transform: translateX(3px);
+    }
+
+    ul.detail-list strong {
+      color: var(--text);
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-top: 1rem;
+    }
+
+    .tag {
+      font-size: 0.81rem;
+      padding: 0.28rem 0.7rem;
+      border-radius: 999px;
+      background: rgba(227, 6, 19, 0.1);
+      color: var(--text);
+      border: 1px solid rgba(227, 6, 19, 0.28);
+      transition: transform 0.2s ease, background-color 0.2s ease;
+    }
+
+    .tag:hover {
+      transform: translateY(-2px);
+      background: rgba(227, 6, 19, 0.22);
+    }
+
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.55rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .filter-btn {
+      background: var(--surface);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      padding: 0.48rem 1rem;
+      border-radius: 999px;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.88rem;
+      transition: all 0.22s ease;
+    }
+
+    .filter-btn:hover {
+      border-color: var(--accent);
+      color: var(--text);
+    }
+
+    .filter-btn.active {
+      background: var(--accent);
+      color: #ffffff;
+      border-color: var(--accent);
+    }
+
+    .project-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      animation: cardPop 0.35s ease both;
+    }
+
+    @keyframes cardPop {
+      from { opacity: 0; transform: scale(0.97); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    .project-card.hidden {
+      display: none;
+    }
+
+    .detail-trigger {
+      margin-top: 1.1rem;
+      align-self: flex-start;
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--accent);
+      padding: 0.45rem 0.9rem;
+      border-radius: 8px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .detail-trigger:hover {
+      background: rgba(227, 6, 19, 0.14);
+      border-color: var(--accent);
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(5, 8, 17, 0.78);
+      backdrop-filter: blur(6px);
+      z-index: 90;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+      animation: fadeOverlay 0.25s ease;
+    }
+
+    @keyframes fadeOverlay {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    .modal-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      max-width: 620px;
+      width: 100%;
+      padding: 2rem;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5);
+      animation: modalSlide 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    @keyframes modalSlide {
+      from { opacity: 0; transform: translateY(18px) scale(0.97); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .modal-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 1rem;
+      margin-bottom: 1rem;
+    }
+
+    .close-modal {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 1.1rem;
+    }
+
+    .field {
+      margin-bottom: 1rem;
+      display: grid;
+      gap: 0.35rem;
+    }
+
+    input, textarea {
+      width: 100%;
+      padding: 0.72rem 0.92rem;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.95rem;
+      transition: border-color 0.2s ease;
+    }
+
+    input:focus, textarea:focus {
+      outline: none;
+      border-color: var(--accent);
+    }
+
+    .back-top {
+      position: fixed;
+      right: 1.25rem;
+      bottom: 1.25rem;
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--accent);
+      font-size: 1.1rem;
+      cursor: pointer;
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(10px);
+      transition: all 0.25s ease;
+      z-index: 35;
+    }
+
+    .back-top.visible {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateY(0);
+    }
+
+    footer {
+      max-width: 1060px;
+      margin: 0 auto;
+      padding: 1.5rem 1.25rem 2.5rem;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 1rem;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    footer a {
+      color: var(--muted);
+      text-decoration: none;
+      margin-left: 1rem;
+    }
+
+    footer a:hover {
+      color: var(--accent);
+    }
+
+    @media (max-width: 760px) {
+      .burger {
+        display: inline-block;
+      }
+
+      nav ul {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        background: var(--nav-bg);
+        backdrop-filter: blur(16px);
+        border-bottom: 1px solid var(--border);
+        flex-direction: column;
+        padding: 0.85rem 1.25rem;
+      }
+
+      nav ul.open {
+        display: flex;
+      }
+
+      .hero {
+        padding: 1.65rem;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="scroll-progress" id="scrollProgress"></div>
+
+  <div class="bg-orbs" aria-hidden="true">
+    <div class="orb orb-a"></div>
+    <div class="orb orb-b"></div>
+  </div>
+
+  <header class="site-header">
+    <div class="nav-wrap">
+      <a href="#accueil" class="logo" data-route="accueil"><span class="logo-dot"></span>MAMAN Anouardine</a>
+      <nav>
+        <ul id="navMenu">
+          <li><a href="#accueil" data-route="accueil" class="active">Accueil</a></li>
+          <li><a href="#parcours" data-route="parcours">Mon parcours</a></li>
+          <li><a href="#projets" data-route="projets">Projets &amp; TP</a></li>
+          <li><a href="#contact" data-route="contact">Contact</a></li>
+        </ul>
+      </nav>
+      <div class="controls">
+        <button class="btn-icon" id="themeBtn" title="Changer l'apparence">🌓</button>
+        <button class="btn-icon burger" id="burgerBtn" aria-label="Menu">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div id="sec-accueil" class="view-section active">
+      <section class="hero reveal visible">
+        <p class="kicker">2e année de Classe Préparatoire Scientifique • Togo</p>
+        <h1>MAMAN Anouardine</h1>
+        <p class="dynamic-subtitle"><span id="typewriter"></span><span class="caret"></span></p>
+        <p class="lead">
+          Je suis actuellement étudiant en deuxième année de prépa scientifique au Togo. Passionné par les sciences de l'ingénieur, la programmation et l'électronique pratique, je prépare mon entrée en école d'ingénieurs en 2027 avec une spécialisation dans le domaine de la <strong>Smart Energy</strong>.
+        </p>
+        <div class="actions">
+          <a href="#parcours" data-route="parcours" class="btn btn-primary">Découvrir mon parcours détaillé →</a>
+          <a href="#projets" data-route="projets" class="btn btn-outline">Voir mes réalisations techniques</a>
+        </div>
+      </section>
+
+      <div class="stats-row reveal visible">
+        <div class="stat-box">
+          <span class="stat-num" data-target="2">0</span>
+          <span class="stat-label">Année de CPGE Scientifique</span>
+        </div>
+        <div class="stat-box">
+          <span class="stat-num" data-target="2027">0</span>
+          <span class="stat-label">Objectif Cycle Ingénieur</span>
+        </div>
+        <div class="stat-box">
+          <span class="stat-num" data-target="4">0</span>
+          <span class="stat-label">Projets techniques majeurs</span>
+        </div>
+        <div class="stat-box">
+          <span class="stat-num" data-target="3">0</span>
+          <span class="stat-label">Langues pratiquées</span>
+        </div>
+      </div>
+
+      <section class="grid-2 reveal visible">
+        <article class="card tilt-card">
+          <h2>Pourquoi la Smart Energy ?</h2>
+          <p>
+            Ce qui m'attire dans l'énergie intelligente, c'est le lien direct entre la physique fondamentale (mécanique des fluides, électrostatique, conversion d'énergie) et l'informatique embarquée.
+          </p>
+          <p>
+            Mon objectif est d'apprendre à concevoir des systèmes capables de mieux gérer, mesurer et économiser l'énergie, aussi bien à l'échelle d'une habitation qu'à celle d'un réseau électrique.
+          </p>
+        </article>
+
+        <article class="card tilt-card">
+          <h2>Ma façon de travailler</h2>
+          <p>
+            En prépa comme dans mes projets personnels, j'aime comprendre comment les choses fonctionnent de la base jusqu'à la réalisation concrète.
+          </p>
+          <p>
+            Avant d'écrire du code en Python ou en C++, je pose toujours la logique sous forme d'algorithme en pseudo-code. Sur la partie matérielle, je teste mes montages sur breadboard avant de rédiger la documentation technique complète.
+          </p>
+        </article>
+      </section>
+
+      <section class="card reveal visible">
+        <h2>Domaines dans lesquels j'évolue</h2>
+        <div class="tags">
+          <span class="tag">Mathématiques appliquées (CPGE)</span>
+          <span class="tag">Physique-Chimie &amp; Mécanique des fluides</span>
+          <span class="tag">Smart Energy</span>
+          <span class="tag">Python (NumPy, Matplotlib)</span>
+          <span class="tag">C / C++ (g++ / VS Code)</span>
+          <span class="tag">HTML5 / CSS3 / JavaScript</span>
+          <span class="tag">SQL / MariaDB / XAMPP</span>
+          <span class="tag">ESP32 &amp; Prototypage électronique</span>
+          <span class="tag">Anglais technique</span>
+          <span class="tag">Kotokoli</span>
+        </div>
+      </section>
+    </div>
+
+    <div id="sec-parcours" class="view-section">
+      <section class="hero reveal">
+        <p class="kicker">Formation &amp; Ambitions</p>
+        <h1>Mon parcours académique</h1>
+        <p class="lead">
+          Un cursus scientifique exigeant au Togo pour acquérir des bases solides en mathématiques, physique et informatique avant d'intégrer un cycle ingénieur en 2027.
+        </p>
+      </section>
+
+      <div class="timeline">
+        <article class="timeline-item reveal">
+          <span class="date-tag">2026 – 2027 (En cours)</span>
+          <h2>2e année de Classe Préparatoire Scientifique (CPGE) — Togo</h2>
+          <p>
+            Cette deuxième année est consacrée à l'approfondissement théorique, à la résolution de problèmes complexes et à la préparation des concours et admissions parallèles en écoles d'ingénieurs.
+          </p>
+          <ul class="detail-list">
+            <li><strong>Mathématiques avancées :</strong> Calcul intégral, fonctions à plusieurs variables et dérivées partielles, algèbre linéaire, analyse numérique et étude des fonctions trigonométriques et hyperboliques réciproques.</li>
+            <li><strong>Physique &amp; Chimie :</strong> Mécanique des fluides (écoulements, pression), électrostatique et étude des condensateurs, cristallographie et structures moléculaires (schémas de Lewis).</li>
+            <li><strong>Méthodologie &amp; Culture générale :</strong> Statistiques descriptives, programmation scientifique et philosophie.</li>
+          </ul>
+        </article>
+
+        <article class="timeline-item reveal">
+          <span class="date-tag">2025 – 2026 (Validée)</span>
+          <h2>1re année de Classe Préparatoire Scientifique (CPGE) — Togo</h2>
+          <p>
+            Première immersion dans le rythme intensif des classes préparatoires : acquisition de la rigueur de démonstration, gestion du temps en devoirs surveillés et premiers projets appliqués.
+          </p>
+          <ul class="detail-list">
+            <li><strong>Transition lycée – supérieur :</strong> Maîtrise des méthodes de raisonnement mathématique et physique.</li>
+            <li><strong>Premiers projets techniques :</strong> Développement d'une application de gestion agricole en Python et conception d'un prototype résidentiel automatisé avec ESP32 présenté devant jury en août 2026.</li>
+          </ul>
+        </article>
+
+        <article class="timeline-item reveal">
+          <span class="date-tag">Objectif Rentrée Septembre 2027</span>
+          <h2>Cycle Ingénieur — Spécialisation Smart Energy</h2>
+          <p>
+            À l'issue de mes deux années de prépa, je souhaite intégrer une école d'ingénieurs (notamment en France, en formation initiale ou en alternance) pour me spécialiser dans les systèmes énergétiques intelligents.
+          </p>
+          <ul class="detail-list">
+            <li><strong>Cœur de spécialité :</strong> Smart Grids, efficacité énergétique des bâtiments, énergies renouvelables et pilotage automatisé.</li>
+            <li><strong>Compétences transversales visées :</strong> Traitement de données (Data), Intelligence Artificielle appliquée à l'énergie, Cloud computing et Cybersécurité des infrastructures connectées.</li>
+          </ul>
+        </article>
+      </div>
+
+      <section class="grid-2 reveal">
+        <article class="card tilt-card">
+          <h3>Environnement de travail</h3>
+          <ul class="detail-list">
+            <li><strong>Développement :</strong> Visual Studio Code, compilateur <code>g++</code> pour le C/C++, environnement Python scientifique.</li>
+            <li><strong>Web &amp; Bases de données :</strong> Serveur local XAMPP, MariaDB, phpMyAdmin, requêtes SQL.</li>
+            <li><strong>Rédaction &amp; Visuels :</strong> Rédaction de rapports techniques structurés (Word) et création d'affiches ou supports visuels sur Canva.</li>
+          </ul>
+        </article>
+
+        <article class="card tilt-card">
+          <h3>Langues &amp; Ouverture personnelle</h3>
+          <ul class="detail-list">
+            <li><strong>Français :</strong> Langue d'enseignement scientifique et de rédaction technique.</li>
+            <li><strong>Anglais :</strong> Pratique régulière du vocabulaire technique d'ingénierie et de l'expression écrite.</li>
+            <li><strong>Kotokoli :</strong> Pratique et perfectionnement conversationnel au quotidien.</li>
+            <li><strong>Centres d'intérêt :</strong> Football européen (Premier League, Liga, Bundesliga, Serie A, Ligue 1) et compétitions e-sport EA FC.</li>
+          </ul>
+        </article>
+      </section>
+    </div>
+
+    <div id="sec-projets" class="view-section">
+      <section class="hero reveal">
+        <p class="kicker">Mise en pratique</p>
+        <h1>Projets techniques &amp; travaux</h1>
+        <p class="lead">
+          Voici les principaux projets que j'ai conçus, câblés ou programmés en parallèle de mes cours en classe préparatoire. Clique sur un projet pour afficher sa fiche technique.
+        </p>
+      </section>
+
+      <div class="filters reveal">
+        <button class="filter-btn active" data-filter="all">Tous les projets</button>
+        <button class="filter-btn" data-filter="electronique">Électronique &amp; ESP32</button>
+        <button class="filter-btn" data-filter="python">Python &amp; Algorithmes</button>
+        <button class="filter-btn" data-filter="web">Web &amp; Systèmes</button>
+      </div>
+
+      <div class="grid-2">
+        <article class="card project-card tilt-card reveal" data-cat="electronique">
+          <div>
+            <span class="date-tag">Juillet – Août 2026 • Soutenance Jury</span>
+            <h2>Maquette résidentielle : pompage d'eau automatisé &amp; hydroélectricité</h2>
+            <p>
+              <strong>Le contexte :</strong> Concevoir un système domestique capable d'automatiser la gestion de l'eau dans une maison tout en intégrant un volet hydroélectrique.
+            </p>
+            <p>
+              <strong>Ce que j'ai réalisé :</strong> Pilotage d'une mini-motopompe via un microcontrôleur <strong>ESP32</strong> et un module relais 5V (broches S, +, -), avec indicateurs lumineux (LED bicolore) et câblage fiabilisé sur <strong>breadboard</strong>.
+            </p>
+            <div class="tags">
+              <span class="tag">ESP32</span>
+              <span class="tag">Relais 5V</span>
+              <span class="tag">Breadboard</span>
+              <span class="tag">Mini-motopompe</span>
+            </div>
+          </div>
+          <button class="detail-trigger" data-modal="esp32">Voir la fiche technique →</button>
+        </article>
+
+        <article class="card project-card tilt-card reveal" data-cat="python">
+          <div>
+            <span class="date-tag">Juillet 2026 • Projet Académique</span>
+            <h2>Application Python de gestion de parcelles agricoles</h2>
+            <p>
+              <strong>Le contexte :</strong> Créer un outil logiciel permettant d'enregistrer, d'analyser et de visualiser les données liées à l'exploitation de parcelles agricoles.
+            </p>
+            <p>
+              <strong>Ce que j'ai réalisé :</strong> Structuration de l'algorithme en amont, traitement numérique des données avec <strong>NumPy</strong>, graphiques avec <strong>Matplotlib</strong> et sauvegarde au format <strong>CSV</strong>.
+            </p>
+            <div class="tags">
+              <span class="tag">Python</span>
+              <span class="tag">NumPy</span>
+              <span class="tag">Matplotlib</span>
+              <span class="tag">Fichiers CSV</span>
+            </div>
+          </div>
+          <button class="detail-trigger" data-modal="python">Voir la fiche technique →</button>
+        </article>
+
+        <article class="card project-card tilt-card reveal" data-cat="web">
+          <div>
+            <span class="date-tag">2026 • Développement Web &amp; BDD</span>
+            <h2>Sites web responsives &amp; gestion de bases de données</h2>
+            <p>
+              <strong>Ce que j'ai réalisé :</strong> Création de pages web structurées en HTML5, CSS3 et JavaScript, ainsi que la mise en place et l'interrogation de bases de données relationnelles en local avec <strong>SQL, MariaDB, phpMyAdmin et XAMPP</strong>.
+            </p>
+            <div class="tags">
+              <span class="tag">HTML5 / CSS3</span>
+              <span class="tag">JavaScript</span>
+              <span class="tag">SQL / MariaDB</span>
+              <span class="tag">XAMPP</span>
+            </div>
+          </div>
+          <button class="detail-trigger" data-modal="web">Voir la fiche technique →</button>
+        </article>
+
+        <article class="card project-card tilt-card reveal" data-cat="web">
+          <div>
+            <span class="date-tag">Août 2026 • Dépannage Système</span>
+            <h2>Restauration système &amp; flash firmware sur Motorola Moto G 5G</h2>
+            <p>
+              <strong>Ce que j'ai réalisé :</strong> Intervention logicielle sur un smartphone bloqué opérateur (UScellular). Diagnostic, utilisation des outils <strong>Fastboot</strong> et <strong>Software Fix</strong> pour flasher le firmware officiel d'origine.
+            </p>
+            <div class="tags">
+              <span class="tag">Android</span>
+              <span class="tag">Fastboot</span>
+              <span class="tag">Firmware Stock</span>
+            </div>
+          </div>
+          <button class="detail-trigger" data-modal="android">Voir la fiche technique →</button>
+        </article>
+      </div>
+    </div>
+
+    <div id="sec-contact" class="view-section">
+      <section class="hero reveal">
+        <p class="kicker">Échanger &amp; Collaborer</p>
+        <h1>Me contacter</h1>
+        <p class="lead">
+          Une question sur mon parcours en prépa, mes projets ESP32 / Python ou une discussion autour de la Smart Energy ? N'hésite pas à m'écrire.
+        </p>
+      </section>
+
+      <div class="grid-2 reveal">
+        <article class="card tilt-card">
+          <h2>Mes coordonnées</h2>
+          <ul class="detail-list">
+            <li><strong>Nom :</strong> MAMAN Anouardine</li>
+            <li><strong>E-mail :</strong> <a href="mailto:mamananouardine637@gmail.com" style="color: var(--accent); text-decoration: none;">mamananouardine637@gmail.com</a></li>
+            <li><strong>Pays :</strong> Togo</li>
+            <li><strong>Statut :</strong> Étudiant en 2e année de CPGE Scientifique</li>
+            <li><strong>Domaine visé :</strong> Ingénierie Smart Energy (Rentrée 2027)</li>
+          </ul>
+          <div class="actions" style="margin-top: 1.4rem;">
+            <a href="mailto:mamananouardine637@gmail.com" class="btn btn-primary">M'écrire directement ✉</a>
+            <a href="https://www.linkedin.com/feed/" target="_blank" rel="noopener noreferrer" class="btn btn-outline">Mon LinkedIn ↗</a>
+          </div>
+        </article>
+
+        <article class="card tilt-card">
+          <h2>Envoyer un message</h2>
+          <form id="contactForm">
+            <div class="field">
+              <label for="nom">Votre nom</label>
+              <input type="text" id="nom" required placeholder="Votre nom ou organisation">
+            </div>
+            <div class="field">
+              <label for="sujet">Sujet</label>
+              <input type="text" id="sujet" required placeholder="Ex : Projet technique, école d'ingénieurs...">
+            </div>
+            <div class="field">
+              <label for="message">Message</label>
+              <textarea id="message" rows="4" required placeholder="Bonjour Anouardine,"></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary">Envoyer par e-mail</button>
+          </form>
+        </article>
+      </div>
+    </div>
+  </main>
+
+  <div class="modal-backdrop" id="projectModal" role="dialog" aria-modal="true">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3 id="modalTitle">Détails du projet</h3>
+        <button class="close-modal" id="closeModal" aria-label="Fermer">✕</button>
+      </div>
+      <div id="modalBody" style="color: var(--muted);"></div>
+    </div>
+  </div>
+
+  <button class="back-top" id="backTop" title="Remonter en haut" aria-label="Remonter en haut">↑</button>
+
+  <footer>
+    <span>© 2026 MAMAN Anouardine — <a href="mailto:mamananouardine637@gmail.com" style="margin-left:0;">mamananouardine637@gmail.com</a></span>
+    <div>
+      <a href="#accueil" data-route="accueil">Accueil</a>
+      <a href="#parcours" data-route="parcours">Parcours</a>
+      <a href="#projets" data-route="projets">Projets</a>
+      <a href="#contact" data-route="contact">Contact</a>
+    </div>
+  </footer>
+
+  <script>
+    const viewSections = document.querySelectorAll(".view-section");
+    const routeLinks = document.querySelectorAll("[data-route]");
+    const navMenu = document.getElementById("navMenu");
+    const burger = document.getElementById("burgerBtn");
+
+    function showSection(route) {
+      const target = document.getElementById(`sec-${route}`) ? route : "accueil";
+
+      viewSections.forEach((sec) => {
+        sec.classList.toggle("active", sec.id === `sec-${target}`);
+      });
+
+      routeLinks.forEach((a) => {
+        if (a.closest("nav")) {
+          a.classList.toggle("active", a.dataset.route === target);
+        }
+      });
+
+      const items = document.querySelectorAll(`#sec-${target} .reveal`);
+      items.forEach((el, idx) => {
+        el.classList.remove("visible");
+        setTimeout(() => el.classList.add("visible"), 70 * idx);
+      });
+
+      if (navMenu) navMenu.classList.remove("open");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    window.addEventListener("hashchange", () => {
+      showSection(window.location.hash.replace("#", "") || "accueil");
+    });
+
+    window.addEventListener("DOMContentLoaded", () => {
+      showSection(window.location.hash.replace("#", "") || "accueil");
+      animateCounters();
+    });
+
+    if (burger && navMenu) {
+      burger.addEventListener("click", () => {
+        navMenu.classList.toggle("open");
+      });
+    }
+
+    const themeBtn = document.getElementById("themeBtn");
+    const savedTheme = localStorage.getItem("theme");
+    if (savedTheme) {
+      document.documentElement.setAttribute("data-theme", savedTheme);
+    }
+
+    if (themeBtn) {
+      themeBtn.addEventListener("click", () => {
+        const current = document.documentElement.getAttribute("data-theme") || "dark";
+        const next = current === "dark" ? "light" : "dark";
+        document.documentElement.setAttribute("data-theme", next);
+        localStorage.setItem("theme", next);
+      });
+    }
+
+    const roles = [
+      "Étudiant en 2e année de CPGE Scientifique — Togo",
+      "Futur ingénieur spécialisé en Smart Energy",
+      "Développeur Python, C/C++, Web & systèmes ESP32"
+    ];
+    let rIdx = 0, charIdx = 0, isDeleting = false;
+    const typeEl = document.getElementById("typewriter");
+
+    function runTypewriter() {
+      if (!typeEl) return;
+      const word = roles[rIdx];
+      typeEl.textContent = word.substring(0, charIdx);
+
+      if (!isDeleting && charIdx < word.length) {
+        charIdx++;
+        setTimeout(runTypewriter, 45);
+      } else if (!isDeleting && charIdx === word.length) {
+        isDeleting = true;
+        setTimeout(runTypewriter, 1900);
+      } else if (isDeleting && charIdx > 0) {
+        charIdx--;
+        setTimeout(runTypewriter, 25);
+      } else {
+        isDeleting = false;
+        rIdx = (rIdx + 1) % roles.length;
+        setTimeout(runTypewriter, 300);
+      }
+    }
+    runTypewriter();
+
+    function animateCounters() {
+      document.querySelectorAll(".stat-num").forEach((counter) => {
+        const target = parseInt(counter.dataset.target, 10);
+        const duration = 900;
+        const startTime = performance.now();
+
+        function update(now) {
+          const progress = Math.min((now - startTime) / duration, 1);
+          const value = Math.floor(progress * target);
+          counter.textContent = value;
+          if (progress < 1) {
+            requestAnimationFrame(update);
+          } else {
+            counter.textContent = target;
+          }
+        }
+        requestAnimationFrame(update);
+      });
+    }
+
+    const scrollProgress = document.getElementById("scrollProgress");
+    const backTop = document.getElementById("backTop");
+
+    window.addEventListener("scroll", () => {
+      const scrollY = window.scrollY;
+      const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+      const pct = maxScroll > 0 ? (scrollY / maxScroll) * 100 : 0;
+      if (scrollProgress) scrollProgress.style.width = `${pct}%`;
+      if (backTop) backTop.classList.toggle("visible", scrollY > 260);
+    }, { passive: true });
+
+    if (backTop) {
+      backTop.addEventListener("click", () => {
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+    }
+
+    document.querySelectorAll(".tilt-card").forEach((card) => {
+      card.addEventListener("mousemove", (e) => {
+        if (window.innerWidth < 768) return;
+        const rect = card.getBoundingClientRect();
+        const x = (e.clientX - rect.left) / rect.width - 0.5;
+        const y = (e.clientY - rect.top) / rect.height - 0.5;
+        card.style.transform = `perspective(900px) rotateY(${x * 5}deg) rotateX(${-y * 5}deg) translateY(-3px)`;
+      });
+      card.addEventListener("mouseleave", () => {
+        card.style.transform = "";
+      });
+    });
+
+    const filterBtns = document.querySelectorAll(".filter-btn");
+    const projectCards = document.querySelectorAll("[data-cat]");
+
+    filterBtns.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        filterBtns.forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        const category = btn.dataset.filter;
+
+        projectCards.forEach((card) => {
+          const show = category === "all" || card.dataset.cat === category;
+          card.classList.toggle("hidden", !show);
+        });
+      });
+    });
+
+    const projectDetails = {
+      esp32: {
+        title: "Maquette ESP32 — Pompage d'eau & Hydroélectricité",
+        html: `
+          <p style="margin-bottom:0.8rem;"><strong>Architecture matérielle :</strong> Microcontrôleur ESP32, module relais 5V (broches S, +, -), mini-motopompe, LED bicolore d'état et alimentation stabilisée.</p>
+          <p style="margin-bottom:0.8rem;"><strong>Démarche technique :</strong> Après avoir observé les limites d'un câblage direct sur les broches de l'ESP32, j'ai migré l'ensemble du circuit sur breadboard pour sécuriser les masses et isoler la commande du relais.</p>
+          <p><strong>Livrable :</strong> Soutenance devant jury en août 2026 accompagnée d'un rapport structuré (Architecture technique &amp; schémas de câblage, analyse des incidents et retour d'expérience).</p>
+        `
+      },
+      python: {
+        title: "Application Python — Gestion de parcelles agricoles",
+        html: `
+          <p style="margin-bottom:0.8rem;"><strong>Conception algorithmique :</strong> Écriture préalable de l'algorithme en pseudo-code pour structurer les fonctions d'ajout, de calcul de rendement et de tri des parcelles.</p>
+          <p style="margin-bottom:0.8rem;"><strong>Outils utilisés :</strong> <code>NumPy</code> pour les calculs statistiques sur les surfaces et rendements, <code>Matplotlib</code> pour générer les graphiques comparatifs et lecture/écriture dans des fichiers <code>CSV</code>.</p>
+          <p><strong>Résultat :</strong> Application présentée lors d'une soutenance académique en juillet 2026.</p>
+        `
+      },
+      web: {
+        title: "Développement Web & Bases de Données Relationnelles",
+        html: `
+          <p style="margin-bottom:0.8rem;"><strong>Front-end :</strong> Création de pages responsives en HTML5, CSS3 et JavaScript pur, avec gestion du DOM, navigation dynamique et adaptation mobile.</p>
+          <p><strong>Back-end &amp; Données :</strong> Modélisation de tables relationnelles, rédaction de requêtes SQL et tests en environnement local sous XAMPP, MariaDB et phpMyAdmin.</p>
+        `
+      },
+      android: {
+        title: "Restauration & Flash Firmware — Motorola Moto G 5G",
+        html: `
+          <p style="margin-bottom:0.8rem;"><strong>Problématique :</strong> Smartphone bloqué sur un firmware opérateur UScellular empêchant son utilisation normale.</p>
+          <p><strong>Intervention :</strong> Identification de la variante matérielle, passage en mode bootloader, utilisation de <code>Fastboot</code> et de l'outil officiel Lenovo/Motorola Software Fix pour réinstaller la ROM stock complète.</p>
+        `
+      }
+    };
+
+    const modal = document.getElementById("projectModal");
+    const modalTitle = document.getElementById("modalTitle");
+    const modalBody = document.getElementById("modalBody");
+    const closeModal = document.getElementById("closeModal");
+
+    document.querySelectorAll(".detail-trigger").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const info = projectDetails[btn.dataset.modal];
+        if (!info) return;
+        modalTitle.textContent = info.title;
+        modalBody.innerHTML = info.html;
+        modal.classList.add("open");
+      });
+    });
+
+    if (closeModal && modal) {
+      closeModal.addEventListener("click", () => modal.classList.remove("open"));
+      modal.addEventListener("click", (e) => {
+        if (e.target === modal) modal.classList.remove("open");
+      });
+    }
+
+    document.getElementById("contactForm").addEventListener("submit", function (e) {
+      e.preventDefault();
+      const nom = document.getElementById("nom").value.trim();
+      const sujet = document.getElementById("sujet").value.trim();
+      const message = document.getElementById("message").value.trim();
+      const mailto = `mailto:mamananouardine637@gmail.com?subject=${encodeURIComponent(sujet + " - " + nom)}&body=${encodeURIComponent(message)}`;
+      window.location.href = mailto;
+    });
+  </script>
+</body>
+</html>
